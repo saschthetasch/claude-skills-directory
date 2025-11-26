@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Skills Directory – Entdecke & Teile Claude Skills</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Primary Colors - from your design system */
+            --primary: oklch(0.5417 0.1790 288);
+            --primary-foreground: oklch(1.0000 0 0);
+            
+            /* Secondary */
+            --secondary: oklch(0.9174 0.0435 288);
+            --secondary-foreground: oklch(0.4143 0.1039 288);
+            
+            /* Accent */
+            --accent: oklch(0.9221 0.0373 288);
+            --accent-foreground: oklch(0.3015 0.0572 288);
+            
+            /* Background & Foreground */
+            --background: oklch(0.9730 0.0133 288);
+            --foreground: oklch(0.3015 0.0572 288);
+            
+            /* Card */
+            --card: oklch(1.0000 0 0);
+            --card-foreground: oklch(0.3015 0.0572 288);
+            
+            /* Muted */
+            --muted: oklch(0.9580 0.0133 288);
+            --muted-foreground: oklch(0.5426 0.0465 288);
+            
+            /* Border & Input */
+            --border: oklch(0.9115 0.0216 285.9625);
+            --input: oklch(0.9115 0.0216 285.9625);
+            --ring: oklch(0.5417 0.1790 288.0332);
+            
+            /* Chart Colors */
+            --chart-1: oklch(0.5417 0.1790 288);
+            --chart-2: oklch(0.7042 0.1602 288);
+            
+            /* Destructive */
+            --destructive: oklch(0.6861 0.2061 18);
+            
+            /* Spacing & Sizing */
+            --radius: 0.5rem;
+            --shadow-y: 1px;
+            --shadow-blur: 2px;
+            --shadow-color: #0000000d;
+            
+            /* Typography */
+            --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'Geist Mono', 'SF Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 1.5rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: var(--foreground);
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--muted-foreground);
+        }
+
+        .btn-ghost:hover {
+            background: var(--accent);
+            color: var(--accent-foreground);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--foreground);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--primary-foreground);
+            box-shadow: 0 var(--shadow-y) var(--shadow-blur) var(--shadow-color);
+        }
+
+        .btn-primary:hover {
+            background: oklch(0.48 0.18 288);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(107, 70, 193, 0.25);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 1.5rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.9221 0.0573 288 / 0.6), transparent);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 0.875rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.8125rem;
+            color: var(--muted-foreground);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.03em;
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, oklch(0.65 0.2 300) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--muted-foreground);
+            max-width: 540px;
+            margin: 0 auto 2.5rem;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        /* Search Section */
+        .search-container {
+            max-width: 640px;
+            margin: 0 auto;
+            position: relative;
+            animation: fadeInUp 0.6s ease-out 0.3s both;
+        }
+
+        .search-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.25rem;
+            color: var(--muted-foreground);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3.25rem;
+            font-size: 1rem;
+            font-family: var(--font-sans);
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--foreground);
+            transition: all 0.2s ease;
+            box-shadow: 0 var(--shadow-y) var(--shadow-blur) var(--shadow-color),
+                        0 4px 24px rgba(107, 70, 193, 0.06);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--ring);
+            box-shadow: 0 0 0 3px oklch(0.5417 0.1790 288 / 0.1),
+                        0 4px 24px rgba(107, 70, 193, 0.12);
+        }
+
+        .search-input::placeholder {
+            color: var(--muted-foreground);
+        }
+
+        .search-kbd {
+            position: absolute;
+            right: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .kbd {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.25rem 0.5rem;
+            background: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--muted-foreground);
+        }
+
+        /* Quick Tags */
+        .quick-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+            animation: fadeInUp 0.6s ease-out 0.4s both;
+        }
+
+        .tag {
+            padding: 0.375rem 0.75rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.8125rem;
+            color: var(--muted-foreground);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tag:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--accent-foreground);
+        }
+
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            padding: 3rem 1.5rem;
+            animation: fadeInUp 0.6s ease-out 0.5s both;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--foreground);
+            font-feature-settings: 'tnum';
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+        }
+
+        /* Skills Grid */
+        .skills-section {
+            padding: 2rem 1.5rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .section-link {
+            font-size: 0.875rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .section-link:hover {
+            text-decoration: underline;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 var(--shadow-y) var(--shadow-blur) var(--shadow-color);
+        }
+
+        .skill-card:hover {
+            border-color: var(--ring);
+            box-shadow: 0 4px 24px rgba(107, 70, 193, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .skill-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .skill-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.8125rem;
+            color: var(--muted-foreground);
+        }
+
+        .skill-rating svg {
+            color: #f59e0b;
+        }
+
+        .skill-copies {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.8125rem;
+            color: var(--muted-foreground);
+        }
+
+        .skill-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.375rem;
+        }
+
+        .skill-description {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .skill-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .skill-tags {
+            display: flex;
+            gap: 0.375rem;
+        }
+
+        .skill-tag {
+            padding: 0.25rem 0.5rem;
+            background: var(--muted);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--muted-foreground);
+            font-family: var(--font-mono);
+        }
+
+        .skill-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8125rem;
+            color: var(--muted-foreground);
+        }
+
+        .skill-author-avatar {
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.625rem;
+            font-weight: 600;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 2rem 1.5rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .category-card {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            color: var(--foreground);
+        }
+
+        .category-card:hover {
+            border-color: var(--primary);
+            background: var(--accent);
+        }
+
+        .category-icon {
+            font-size: 1.5rem;
+        }
+
+        .category-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .category-name {
+            font-weight: 500;
+            font-size: 0.9375rem;
+        }
+
+        .category-count {
+            font-size: 0.8125rem;
+            color: var(--muted-foreground);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 4rem 1.5rem;
+            text-align: center;
+            background: linear-gradient(180deg, transparent 0%, var(--accent) 100%);
+        }
+
+        .cta-card {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 3rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: calc(var(--radius) * 2);
+            box-shadow: 0 4px 24px rgba(107, 70, 193, 0.08);
+        }
+
+        .cta-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .cta-description {
+            color: var(--muted-foreground);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 2rem 1.5rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-link {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            text-decoration: none;
+        }
+
+        .footer-link:hover {
+            color: var(--foreground);
+        }
+
+        .footer-copy {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-wrap: wrap;
+            }
+
+            .stats {
+                gap: 2rem;
+            }
+
+            .stat-value {
+                font-size: 1.5rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cta-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+
+            .search-kbd {
+                display: none;
+            }
+        }
+
+        /* Animations */
+        .skill-card {
+            animation: fadeInUp 0.5s ease-out both;
+        }
+
+        .skill-card:nth-child(1) { animation-delay: 0.1s; }
+        .skill-card:nth-child(2) { animation-delay: 0.15s; }
+        .skill-card:nth-child(3) { animation-delay: 0.2s; }
+        .skill-card:nth-child(4) { animation-delay: 0.25s; }
+        .skill-card:nth-child(5) { animation-delay: 0.3s; }
+        .skill-card:nth-child(6) { animation-delay: 0.35s; }
+
+        .category-card {
+            animation: fadeInUp 0.4s ease-out both;
+        }
+
+        .category-card:nth-child(1) { animation-delay: 0.05s; }
+        .category-card:nth-child(2) { animation-delay: 0.1s; }
+        .category-card:nth-child(3) { animation-delay: 0.15s; }
+        .category-card:nth-child(4) { animation-delay: 0.2s; }
+        .category-card:nth-child(5) { animation-delay: 0.25s; }
+        .category-card:nth-child(6) { animation-delay: 0.3s; }
+        .category-card:nth-child(7) { animation-delay: 0.35s; }
+        .category-card:nth-child(8) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <div class="nav-logo-icon">CS</div>
+                <span>Claude Skills</span>
+            </a>
+            <div class="nav-actions">
+                <a href="#" class="btn btn-ghost">Entdecken</a>
+                <a href="#" class="btn btn-ghost">Kategorien</a>
+                <a href="#" class="btn btn-outline">Anmelden</a>
+                <a href="#" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    Skill einreichen
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            <span>Über 500 Community Skills verfügbar</span>
+        </div>
+        <h1 class="hero-title">
+            Entdecke die besten<br>
+            <span class="hero-title-gradient">Claude Skills</span>
+        </h1>
+        <p class="hero-subtitle">
+            Finde, teile und bewerte Skills für Claude. Von der Community kuratiert, 
+            für maximale Produktivität optimiert.
+        </p>
+
+        <!-- Search -->
+        <div class="search-container">
+            <div class="search-wrapper">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <input type="text" class="search-input" placeholder="Skills durchsuchen...">
+                <div class="search-kbd">
+                    <span class="kbd">⌘</span>
+                    <span class="kbd">K</span>
+                </div>
+            </div>
+            <div class="quick-tags">
+                <span class="tag">Coding</span>
+                <span class="tag">Writing</span>
+                <span class="tag">Analyse</span>
+                <span class="tag">Automation</span>
+                <span class="tag">Marketing</span>
+                <span class="tag">Übersetzung</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stat">
+            <div class="stat-value">523</div>
+            <div class="stat-label">Skills</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">12.4k</div>
+            <div class="stat-label">Downloads</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">1.8k</div>
+            <div class="stat-label">Contributors</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">4.8</div>
+            <div class="stat-label">Ø Bewertung</div>
+        </div>
+    </section>
+
+    <!-- Popular Skills -->
+    <section class="skills-section">
+        <div class="section-header">
+            <h2 class="section-title">Beliebte Skills</h2>
+            <a href="#" class="section-link">
+                Alle anzeigen
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-icon">🧠</div>
+                    <div class="skill-meta">
+                        <div class="skill-rating">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                            4.9
+                        </div>
+                        <div class="skill-copies">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                            </svg>
+                            2.3k
+                        </div>
+                    </div>
+                </div>
+                <h3 class="skill-title">Code Reviewer Pro</h3>
+                <p class="skill-description">Detaillierte Code-Reviews mit Best Practices, Security-Hinweisen und Performance-Optimierungen.</p>
+                <div class="skill-footer">
+                    <div class="skill-tags">
+                        <span class="skill-tag">coding</span>
+                        <span class="skill-tag">review</span>
+                    </div>
+                    <div class="skill-author">
+                        <div class="skill-author-avatar">M</div>
+                        max_dev
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-icon">✍️</div>
+                    <div class="skill-meta">
+                        <div class="skill-rating">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                            4.8
+                        </div>
+                        <div class="skill-copies">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                            </svg>
+                            1.8k
+                        </div>
+                    </div>
+                </div>
+                <h3 class="skill-title">LinkedIn Content Creator</h3>
+                <p class="skill-description">Erstellt virale LinkedIn-Posts mit Hook, Story-Struktur und starkem CTA. Perfekt für Personal Branding.</p>
+                <div class="skill-footer">
+                    <div class="skill-tags">
+                        <span class="skill-tag">marketing</span>
+                        <span class="skill-tag">social</span>
+                    </div>
+                    <div class="skill-author">
+                        <div class="skill-author-avatar">S</div>
+                        sarah_mkt
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-icon">📊</div>
+                    <div class="skill-meta">
+                        <div class="skill-rating">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                            4.9
+                        </div>
+                        <div class="skill-copies">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                            </svg>
+                            1.5k
+                        </div>
+                    </div>
+                </div>
+                <h3 class="skill-title">Data Analyst Expert</h3>
+                <p class="skill-description">Analysiert Daten, erstellt Visualisierungen und liefert actionable Insights mit statistischer Genauigkeit.</p>
+                <div class="skill-footer">
+                    <div class="skill-tags">
+                        <span class="skill-tag">analyse</span>
+                        <span class="skill-tag">data</span>
+                    </div>
+                    <div class="skill-author">
+                        <div class="skill-author-avatar">A</div>
+                        anna_data
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-icon">🔄</div>
+                    <div class="skill-meta">
+                        <div class="skill-rating">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                            4.7
+                        </div>
+                        <div class="skill-copies">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                            </svg>
+                            1.2k
+                        </div>
+                    </div>
+                </div>
+                <h3 class="skill-title">n8n Workflow Builder</h3>
+                <p class="skill-description">Plant und dokumentiert n8n Automationen. Inklusive Node-Empfehlungen und Error-Handling-Strategien.</p>
+                <div class="skill-footer">
+                    <div class="skill-tags">
+                        <span class="skill-tag">automation</span>
+                        <span class="skill-tag">n8n</span>
+                    </div>
+                    <div class="skill-author">
+                        <div class="skill-author-avatar">T</div>
+                        tom_auto
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-icon">🌐</div>
+                    <div class="skill-meta">
+                        <div class="skill-rating">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                            4.8
+                        </div>
+                        <div class="skill-copies">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                            </svg>
+                            980
+                        </div>
+                    </div>
+                </div>
+                <h3 class="skill-title">Universal Translator</h3>
+                <p class="skill-description">Kontextbewusste Übersetzungen mit Kulturanpassung. Ideal für Marketing-Texte und technische Docs.</p>
+                <div class="skill-footer">
+                    <div class="skill-tags">
+                        <span class="skill-tag">translation</span>
+                        <span class="skill-tag">i18n</span>
+                    </div>
+                    <div class="skill-author">
+                        <div class="skill-author-avatar">L</div>
+                        lisa_lang
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-icon">📝</div>
+                    <div class="skill-meta">
+                        <div class="skill-rating">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                            4.6
+                        </div>
+                        <div class="skill-copies">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                            </svg>
+                            870
+                        </div>
+                    </div>
+                </div>
+                <h3 class="skill-title">Meeting Notes Pro</h3>
+                <p class="skill-description">Strukturierte Meeting-Protokolle mit Action Items, Entscheidungen und Next Steps. Perfekt für Teams.</p>
+                <div class="skill-footer">
+                    <div class="skill-tags">
+                        <span class="skill-tag">productivity</span>
+                        <span class="skill-tag">notes</span>
+                    </div>
+                    <div class="skill-author">
+                        <div class="skill-author-avatar">P</div>
+                        peter_pm
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories-section">
+        <div class="section-header">
+            <h2 class="section-title">Kategorien</h2>
+            <a href="#" class="section-link">
+                Alle Kategorien
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+        <div class="categories-grid">
+            <a href="#" class="category-card">
+                <span class="category-icon">💻</span>
+                <div class="category-info">
+                    <div class="category-name">Coding</div>
+                    <div class="category-count">124 Skills</div>
+                </div>
+            </a>
+            <a href="#" class="category-card">
+                <span class="category-icon">✍️</span>
+                <div class="category-info">
+                    <div class="category-name">Writing</div>
+                    <div class="category-count">98 Skills</div>
+                </div>
+            </a>
+            <a href="#" class="category-card">
+                <span class="category-icon">📊</span>
+                <div class="category-info">
+                    <div class="category-name">Analyse</div>
+                    <div class="category-count">76 Skills</div>
+                </div>
+            </a>
+            <a href="#" class="category-card">
+                <span class="category-icon">🔄</span>
+                <div class="category-info">
+                    <div class="category-name">Automation</div>
+                    <div class="category-count">65 Skills</div>
+                </div>
+            </a>
+            <a href="#" class="category-card">
+                <span class="category-icon">📢</span>
+                <div class="category-info">
+                    <div class="category-name">Marketing</div>
+                    <div class="category-count">54 Skills</div>
+                </div>
+            </a>
+            <a href="#" class="category-card">
+                <span class="category-icon">🌐</span>
+                <div class="category-info">
+                    <div class="category-name">Translation</div>
+                    <div class="category-count">42 Skills</div>
+                </div>
+            </a>
+            <a href="#" class="category-card">
+                <span class="category-icon">🎨</span>
+                <div class="category-info">
+                    <div class="category-name">Design</div>
+                    <div class="category-count">38 Skills</div>
+                </div>
+            </a>
+            <a href="#" class="category-card">
+                <span class="category-icon">📈</span>
+                <div class="category-info">
+                    <div class="category-name">Business</div>
+                    <div class="category-count">26 Skills</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-card">
+            <h2 class="cta-title">Teile deine Claude Skills</h2>
+            <p class="cta-description">
+                Hast du einen Skill entwickelt, der andere produktiver macht? 
+                Teile ihn mit der Community und hilf anderen, Claude besser zu nutzen.
+            </p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-outline">
+                    Mehr erfahren
+                </a>
+                <a href="#" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    Skill einreichen
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#" class="footer-link">Über uns</a>
+                <a href="#" class="footer-link">Dokumentation</a>
+                <a href="#" class="footer-link">GitHub</a>
+                <a href="#" class="footer-link">Kontakt</a>
+            </div>
+            <div class="footer-copy">
+                © 2025 Claude Skills Directory. Mit 💜 gebaut.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Keyboard shortcut for search
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('.search-input').focus();
+            }
+        });
+
+        // Quick tag click handling
+        document.querySelectorAll('.tag').forEach(tag => {
+            tag.addEventListener('click', () => {
+                const searchInput = document.querySelector('.search-input');
+                searchInput.value = tag.textContent;
+                searchInput.focus();
+            });
+        });
+
+        // Skill card click animation
+        document.querySelectorAll('.skill-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>
