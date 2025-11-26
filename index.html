@@ -1129,12 +1129,41 @@
             }
         });
 
+        // Search functionality
+        const searchInput = document.querySelector('.search-input');
+        const skillCards = document.querySelectorAll('.skill-card');
+
+        function filterSkills(searchTerm) {
+            const term = searchTerm.toLowerCase().trim();
+
+            skillCards.forEach(card => {
+                const title = card.querySelector('.skill-title').textContent.toLowerCase();
+                const description = card.querySelector('.skill-description').textContent.toLowerCase();
+                const tags = Array.from(card.querySelectorAll('.skill-tag'))
+                    .map(tag => tag.textContent.toLowerCase())
+                    .join(' ');
+
+                const searchableContent = `${title} ${description} ${tags}`;
+
+                if (term === '' || searchableContent.includes(term)) {
+                    card.style.display = '';
+                    card.style.animation = 'fadeInUp 0.3s ease-out both';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            filterSkills(e.target.value);
+        });
+
         // Quick tag click handling
         document.querySelectorAll('.tag').forEach(tag => {
             tag.addEventListener('click', () => {
-                const searchInput = document.querySelector('.search-input');
                 searchInput.value = tag.textContent;
                 searchInput.focus();
+                filterSkills(tag.textContent);
             });
         });
 
